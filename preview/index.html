@@ -158,7 +158,7 @@ try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } ca
     document.body.appendChild(el);
   }
   // x, y, w, h in game-window (device) pixels
-  st.show = function (x, y, w, h, max, placeholder) {
+  st.show = function (x, y, w, h, max, placeholder, skin) {
     if (!el) make();
     var c = document.querySelector('canvas');
     var r = c.getBoundingClientRect();
@@ -170,6 +170,11 @@ try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } ca
     el.style.width = (w * k) + 'px';
     el.style.height = (h * k) + 'px';
     el.style.fontSize = Math.max(16, Math.round(h * k * 0.5)) + 'px';   // >= 16 px: Safari does not zoom the page
+    if (skin) {   // title screen: dark box, light capitals; the register keeps the cream ink look
+      el.style.background = skin.bg; el.style.color = skin.fg; el.style.borderBottomColor = skin.border;
+      el.style.fontFamily = skin.font; el.style.textAlign = skin.align || 'left';
+      el.style.textTransform = skin.upper ? 'uppercase' : 'none';
+    }
     el.style.display = 'block';
   };
   st.set = function (v) { st.value = v; if (el && el.value !== v) el.value = v; };
@@ -237,7 +242,7 @@ if (/[?&]debug=1/.test(location.search)) (function () {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":42499148,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":42585248,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
