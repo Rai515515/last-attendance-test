@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><title>The Last Attendance: sound check</title>
+<style>
+:root{--bg:#12140f;--card:#1c1f18;--line:#343a2d;--ink:#ece7d6;--dim:#a5a48f;--green:#3f7d52;--red:#b8483c;--paper:#e2d9b8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif;padding:20px 16px 130px;max-width:640px;margin:auto}
+h1{font:600 26px/1.2 "Courier New",monospace;margin:4px 0 8px}h2{font:600 15px "Courier New",monospace;color:var(--dim);margin:30px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
+p{margin:0 0 10px;color:var(--dim)}.c{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;margin:0 0 12px}.c.done{border-color:var(--green)}
+.c b{display:block;font-size:18px}.c span{color:var(--dim);font-size:15px;display:block;margin-bottom:10px}
+.r{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}button{font:600 16px system-ui,sans-serif;min-height:48px;border-radius:5px;border:1px solid var(--line);background:#262a20;color:var(--ink);padding:8px 10px;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--paper)}button.on{background:var(--paper);color:#1b1a12;border-color:var(--paper)}button.use.on{background:var(--green);color:#fff;border-color:var(--green)}button.no{width:100%;margin-top:8px}button.no.on{background:var(--red);color:#fff;border-color:var(--red)}
+#bar{position:fixed;left:0;right:0;bottom:0;background:#0c0e0a;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}#bar div{max-width:608px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}#n{grid-column:1/3;font-size:15px;color:var(--dim)}
+#copy{background:var(--paper);color:#1b1a12}textarea{width:100%;height:120px;background:#0c0e0a;color:var(--ink);border:1px solid var(--line);font:14px monospace;padding:10px;display:none;margin-top:16px}
+</style></head><body>
+<h1>Sound check</h1>
+<p>Play each sound, then choose Use or Keep silent. Turn off Silent mode and use headphones. The jumpscare hits are loud.</p>
+<p>Your choices stay on this phone. At the end, press Copy and paste the text into the chat.</p>
+<div id="list"></div><textarea id="out" readonly aria-label="Your choices"></textarea>
+<div id="bar"><div><span id="n" aria-live="polite"></span><button id="rest">Use A for the rest</button><button id="copy">Copy choices</button></div></div>
+<script>
+const G=[["Before you go in",[
+["phone_ring","Phone ringing","The first thing you hear",{A:["phone_ring_a"],B:["phone_ring_b"]},["Vibration","Old ring tone"]],
+["phone_voice","Attendance office on the phone","2 lines",{A:["phone_voice_1_a","phone_voice_2_a"],B:["phone_voice_1_b","phone_voice_2_b"],C:["phone_voice_1_c","phone_voice_2_c"]},["Woman, Indian","Woman, British","Man, Indian"]],
+["guard_voice","Rajan, the guard","4 lines",{A:[1,2,3,4].map(i=>"guard_voice_"+i+"_a"),B:[1,2,3,4].map(i=>"guard_voice_"+i+"_b"),C:[1,2,3,4].map(i=>"guard_voice_"+i+"_c")},["Indian 1","Indian 2","British"]]]],
+["Signing the register",[
+["register_sign","Pen on paper","While your name is written",{A:["register_sign_a"]}],
+["front_slam","Front door slams","Right after you sign",{A:["front_slam_a"],B:["front_slam_b"]},["Heavy","Older sound"]],
+["lights_fail","Lights fail","Just after the slam",{A:["lights_fail_a"],B:["lights_fail_b"]},["Short","Long, with a thud"]]]],
+["Walking around",[
+["breathing","Your breathing","Very quiet at first, louder as time runs out",{A:["breathing_a"],B:["breathing_b"]},["Slow","Faster, rough"]],
+["trace_drip","Tap dripping","Washrooms",{A:["trace_drip_a"],B:["trace_drip_b"]},["Echoing","Single drip"]],
+["trace_chair","Chair dragged far away","Classrooms",{A:["trace_chair_a"],B:["trace_chair_b"]},["Long scrape","Short"]],
+["trace_paper","Paper moving on the floor","Labs, Records Room",{A:["trace_paper_a"]}],
+["trace_pens","Pens tapping","Exam Hall",{A:["trace_pens_a"]}],
+["trace_chalk","Chalk writing your name","Seminar Hall, Library",{A:["trace_chalk_a"]}],
+["trace_flicker","Tube light flicker","Corridors",{A:["trace_flicker_a"]}]]],
+["Small actions",[
+["key_pickup","Picking up a key","",{A:["key_pickup_a"]}],["page_read","Opening a page","",{A:["page_read_a"]}],["torch_click","Torch switch","",{A:["torch_click_a"]}],
+["exit_locked","Back Exit, chained","When you try it without the key",{A:["exit_locked_a"]}]]],
+["Scares and chase (loud)",[
+["sting","Jumpscare hits","3 sounds, used in turn",{A:["sting_a_a","sting_b_a","sting_c_a"],B:["sting_a_b","sting_b_b","sting_c_b"]},["New set","Older set"]],
+["m2_rise","Sethuraman appears","Start of the chase",{A:["m2_rise_a"],B:["m2_rise_b"]},["Long growl","Roar"]],
+["m2_step","His footsteps behind you","Repeats while he runs",{A:["m2_step_a","m2_step_a","m2_step_a","m2_step_a"],B:["m2_step_b","m2_step_b","m2_step_b","m2_step_b"]},["Bare feet slap","Older sound"]],
+["chase_music","Chase music","Plays until you escape",{A:["chase_music_a"],B:["chase_music_b"]},["Fast drums","Older music"]],
+["m2_catch","He catches you","",{A:["m2_catch_a"],B:["m2_catch_b"]},["Hit and growl","Scream"]]]],
+["Endings",[
+["exit_unlock","Chain falls, door opens","",{A:["exit_unlock_a"]}],["good_buzz","Phone buzz: PRESENT","Good ending",{A:["good_buzz_a"]}],["bad_ending","Absent forever","Bad ending",{A:["bad_ending_a"]}]]]];
+const K="tla_sounds_1";let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const L=document.getElementById("list"),all=G.flatMap(g=>g[1]);let au=new Audio(),tok=0,btn=null;
+function stop(){tok++;au.pause();if(btn)btn.classList.remove("on");btn=null}
+async function play(b,fs){const same=btn===b;stop();if(same)return;const t=tok;btn=b;b.classList.add("on");
+ for(const f of fs){if(t!==tok)return;au.src=f+".mp3";try{await au.play()}catch(e){if(t===tok){stop();b.textContent="Could not play"}return}
+  const step=f.startsWith("m2_step");await new Promise(r=>{let d=0;const e=()=>{if(!d){d=1;r()}};au.onended=e;au.onpause=()=>{if(t!==tok)e()};if(step)setTimeout(e,330)})}
+ if(t===tok)stop()}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}draw()}
+function draw(){for(const it of all){const c=document.getElementById("c_"+it[0]);c.classList.toggle("done",!!S[it[0]]);c.querySelectorAll("[data-p]").forEach(b=>{const on=S[it[0]]===b.dataset.p;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}
+ const n=all.filter(i=>S[i[0]]).length;document.getElementById("n").textContent=n+" of "+all.length+" decided"}
+for(const [t,items] of G){const h=document.createElement("h2");h.textContent=t;L.append(h);for(const [id,name,where,opts,names] of items){
+ const c=document.createElement("div");c.className="c";c.id="c_"+id;const b=document.createElement("b");b.textContent=name;c.append(b);if(where){const s=document.createElement("span");s.textContent=where;c.append(s)}
+ Object.keys(opts).forEach((o,i)=>{const r=document.createElement("div");r.className="r";const p=document.createElement("button");p.textContent="▶ "+(names?o+": "+names[i]:"Play");p.onclick=()=>play(p,opts[o]);
+  const u=document.createElement("button");u.className="use";u.dataset.p=o;u.textContent="Use "+(names?o:"it");u.setAttribute("aria-label","Use "+name+" "+o);u.onclick=()=>{S[id]=o;save()};r.append(p,u);c.append(r)});
+ const x=document.createElement("button");x.className="no";x.dataset.p="NO";x.textContent="Keep silent";x.onclick=()=>{S[id]="NO";save()};c.append(x);L.append(c)}}
+document.getElementById("rest").onclick=()=>{for(const i of all)if(!S[i[0]])S[i[0]]="A";save()};
+document.getElementById("copy").onclick=async e=>{const t="SOUNDS: "+all.map(i=>i[0]+"="+(S[i[0]]||"?")).join(", ");const o=document.getElementById("out");o.style.display="block";o.value=t;
+ try{await navigator.clipboard.writeText(t);e.target.textContent="Copied"}catch(x){o.select();e.target.textContent="Select and copy below";o.scrollIntoView()}setTimeout(()=>e.target.textContent="Copy choices",2500)};
+draw();
+</script></body></html>
