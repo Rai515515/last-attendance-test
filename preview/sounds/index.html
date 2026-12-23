@@ -12,45 +12,19 @@ button:focus-visible{outline:3px solid var(--paper)}button.on{background:var(--p
 #bar{position:fixed;left:0;right:0;bottom:0;background:#0c0e0a;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}#bar div{max-width:608px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}#n{grid-column:1/3;font-size:15px;color:var(--dim)}
 #copy{background:var(--paper);color:#1b1a12}textarea{width:100%;height:120px;background:#0c0e0a;color:var(--ink);border:1px solid var(--line);font:14px monospace;padding:10px;display:none;margin-top:16px}
 </style></head><body>
-<h1>Sound check</h1>
-<p>Play each sound, then choose Use or Keep silent. Turn off Silent mode and use headphones. The jumpscare hits are loud.</p>
+<h1>Sound check 2</h1>
+<p>New set, made from real recordings. Play each sound, then choose Use or Keep silent. Turn off Silent mode and use headphones. The jumpscare hits are loud.</p>
 <p>Your choices stay on this phone. At the end, press Copy and paste the text into the chat.</p>
 <div id="list"></div><textarea id="out" readonly aria-label="Your choices"></textarea>
 <div id="bar"><div><span id="n" aria-live="polite"></span><button id="rest">Use A for the rest</button><button id="copy">Copy choices</button></div></div>
 <script>
-const G=[["Before you go in",[
-["phone_ring","Phone ringing","The first thing you hear",{A:["phone_ring_a"],B:["phone_ring_b"]},["Vibration","Old ring tone"]],
-["phone_voice","Attendance office on the phone","2 lines",{A:["phone_voice_1_a","phone_voice_2_a"],B:["phone_voice_1_b","phone_voice_2_b"],C:["phone_voice_1_c","phone_voice_2_c"]},["Woman, Indian","Woman, British","Man, Indian"]],
-["guard_voice","Rajan, the guard","4 lines",{A:[1,2,3,4].map(i=>"guard_voice_"+i+"_a"),B:[1,2,3,4].map(i=>"guard_voice_"+i+"_b"),C:[1,2,3,4].map(i=>"guard_voice_"+i+"_c")},["Indian 1","Indian 2","British"]]]],
-["Signing the register",[
-["register_sign","Pen on paper","While your name is written",{A:["register_sign_a"]}],
-["front_slam","Front door slams","Right after you sign",{A:["front_slam_a"],B:["front_slam_b"]},["Heavy","Older sound"]],
-["lights_fail","Lights fail","Just after the slam",{A:["lights_fail_a"],B:["lights_fail_b"]},["Short","Long, with a thud"]]]],
-["Walking around",[
-["breathing","Your breathing","Very quiet at first, louder as time runs out",{A:["breathing_a"],B:["breathing_b"]},["Slow","Faster, rough"]],
-["trace_drip","Tap dripping","Washrooms",{A:["trace_drip_a"],B:["trace_drip_b"]},["Echoing","Single drip"]],
-["trace_chair","Chair dragged far away","Classrooms",{A:["trace_chair_a"],B:["trace_chair_b"]},["Long scrape","Short"]],
-["trace_paper","Paper moving on the floor","Labs, Records Room",{A:["trace_paper_a"]}],
-["trace_pens","Pens tapping","Exam Hall",{A:["trace_pens_a"]}],
-["trace_chalk","Chalk writing your name","Seminar Hall, Library",{A:["trace_chalk_a"]}],
-["trace_flicker","Tube light flicker","Corridors",{A:["trace_flicker_a"]}]]],
-["Small actions",[
-["key_pickup","Picking up a key","",{A:["key_pickup_a"]}],["page_read","Opening a page","",{A:["page_read_a"]}],["torch_click","Torch switch","",{A:["torch_click_a"]}],
-["exit_locked","Back Exit, chained","When you try it without the key",{A:["exit_locked_a"]}]]],
-["Scares and chase (loud)",[
-["sting","Jumpscare hits","3 sounds, used in turn",{A:["sting_a_a","sting_b_a","sting_c_a"],B:["sting_a_b","sting_b_b","sting_c_b"]},["New set","Older set"]],
-["m2_rise","Sethuraman appears","Start of the chase",{A:["m2_rise_a"],B:["m2_rise_b"]},["Long growl","Roar"]],
-["m2_step","His footsteps behind you","Repeats while he runs",{A:["m2_step_a","m2_step_a","m2_step_a","m2_step_a"],B:["m2_step_b","m2_step_b","m2_step_b","m2_step_b"]},["Bare feet slap","Older sound"]],
-["chase_music","Chase music","Plays until you escape",{A:["chase_music_a"],B:["chase_music_b"]},["Fast drums","Older music"]],
-["m2_catch","He catches you","",{A:["m2_catch_a"],B:["m2_catch_b"]},["Hit and growl","Scream"]]]],
-["Endings",[
-["exit_unlock","Chain falls, door opens","",{A:["exit_unlock_a"]}],["good_buzz","Phone buzz: PRESENT","Good ending",{A:["good_buzz_a"]}],["bad_ending","Absent forever","Bad ending",{A:["bad_ending_a"]}]]]];
-const K="tla_sounds_1";let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const G=[["Before you go in", [["phone_ring", "Phone vibrating", "The first thing you hear", {"A": ["phone_ring_a"]}], ["phone_voice", "Attendance office on the phone", "2 lines", {"A": ["phone_voice_1_a", "phone_voice_2_a"], "B": ["phone_voice_1_b", "phone_voice_2_b"], "C": ["phone_voice_1_c", "phone_voice_2_c"]}, ["Woman 1", "Woman 2", "Man"]], ["guard_voice", "Rajan, the guard", "4 lines", {"A": ["guard_voice_1_a", "guard_voice_2_a", "guard_voice_3_a", "guard_voice_4_a"], "B": ["guard_voice_1_b", "guard_voice_2_b", "guard_voice_3_b", "guard_voice_4_b"], "C": ["guard_voice_1_c", "guard_voice_2_c", "guard_voice_3_c", "guard_voice_4_c"]}, ["Indian 1", "Indian 2", "British"]], ["step", "Your footsteps", "Walking, then running", {"A": ["step_walk_1_a", "step_walk_2_a", "step_walk_3_a", "step_walk_4_a", "step_walk_5_a", "step_run_1_a", "step_run_2_a", "step_run_3_a", "step_run_4_a", "step_run_5_a"], "B": ["step_walk_1_b", "step_walk_2_b", "step_walk_3_b", "step_walk_4_b", "step_walk_5_b", "step_run_1_b", "step_run_2_b", "step_run_3_b", "step_run_4_b", "step_run_5_b"]}, ["Shoes on concrete", "Softer shoes"]]]], ["Signing the register", [["register_sign", "Pen on paper", "While your name is written", {"A": ["register_sign_a"], "B": ["register_sign_b"]}, ["Pen", "Pencil"]], ["front_slam", "Front door slams", "Right after you sign", {"A": ["front_slam_a"], "B": ["front_slam_b"]}, ["Heavy wood", "Metal"]], ["lights_fail", "Lights fail", "Just after the slam", {"A": ["lights_fail_a"], "B": ["lights_fail_b"]}, ["Sparks, power dies", "Buzz, then a boom"]]]], ["Walking around", [["breathing", "Your breathing", "Quiet at first, louder as time runs out", {"A": ["breathing_a"], "B": ["breathing_b"]}, ["Heavy", "Scared"]], ["trace_drip", "Tap dripping", "Washrooms", {"A": ["trace_drip_a"], "B": ["trace_drip_b"]}, ["Single drops", "Basement"]], ["trace_chair", "Chair dragged far away", "Classrooms", {"A": ["trace_chair_a"], "B": ["trace_chair_b"]}, ["Wood", "Metal scrape"]], ["trace_paper", "Paper moving", "Labs, Records Room", {"A": ["trace_paper_a"], "B": ["trace_paper_b"]}, ["Crumple", "Pages"]], ["trace_pens", "Tapping on a desk", "Exam Hall", {"A": ["trace_pens_a"], "B": ["trace_pens_b"]}, ["Taps", "Pen clicks"]], ["trace_chalk", "Writing on the board", "Seminar Hall, Library", {"A": ["trace_chalk_a"], "B": ["trace_chalk_b"]}, ["Chalk", "Nails"]], ["trace_flicker", "Tube light flicker", "Corridors", {"A": ["trace_flicker_a"], "B": ["trace_flicker_b"]}, ["Buzz", "Crackle"]]]], ["The building getting worse", [["bad_creak", "Creaking", "From stage 1", {"A": ["bad_creak_a"]}], ["bad_thud", "Far thud", "Each time it gets worse", {"A": ["bad_thud_a"]}], ["bad_scratch", "Scratching", "Later", {"A": ["bad_scratch_a"]}], ["bad_groan", "A groan far off", "Later", {"A": ["bad_groan_a"]}], ["bad_whisper", "Whispers", "Near the end", {"A": ["bad_whisper_a"]}], ["bad_drone", "Low hum", "Late in the night, very quiet", {"A": ["bad_drone_a"], "B": ["bad_drone_b"]}, ["Eerie", "Dark"]]]], ["Small actions", [["key_pickup", "Picking up a key", "", {"A": ["key_pickup_a"], "B": ["key_pickup_b"]}, ["Bunch", "Single"]], ["page_read", "Opening a page", "", {"A": ["page_read_a"], "B": ["page_read_b"]}, ["Paper", "Book"]], ["torch_click", "Torch switch", "", {"A": ["torch_click_a"]}], ["exit_locked", "Back Exit, chained", "When you try it without the key", {"A": ["exit_locked_a"]}]]], ["Scares and chase (loud)", [["sting", "Jumpscare hits", "3 sounds, used in turn", {"A": ["sting_a_a", "sting_b_a", "sting_c_a"], "B": ["sting_a_b", "sting_b_b", "sting_c_b"]}, ["Horror hits", "Screams"]], ["m2_rise", "Sethuraman appears", "Start of the chase", {"A": ["m2_rise_a"], "B": ["m2_rise_b"]}, ["Bones, then growl", "Deep roar"]], ["m2_step", "His footsteps behind you", "Repeats while he runs", {"A": ["m2_step_a", "m2_step_a", "m2_step_a", "m2_step_a", "m2_step_a"], "B": ["m2_step_b", "m2_step_b", "m2_step_b", "m2_step_b", "m2_step_b"]}, ["Wet feet", "Heavy"]], ["chase_music", "Chase music", "Plays until you escape", {"A": ["chase_music_a"], "B": ["chase_music_b"]}, ["Horror chase", "Thriller"]], ["m2_catch", "He catches you", "", {"A": ["m2_catch_a"], "B": ["m2_catch_b"]}, ["Hit and scream", "Roar and crack"]]]], ["Endings", [["exit_unlock", "Lock, chain, door", "", {"A": ["exit_unlock_a"]}], ["good_buzz", "Phone buzz: PRESENT", "Good ending", {"A": ["good_buzz_a"]}], ["bad_ending", "Absent forever", "Bad ending", {"A": ["bad_ending_a"], "B": ["bad_ending_b"]}, ["Whispers, book shuts", "Church organ"]]]]];
+const K="tla_sounds_2";let S={};try{S=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 const L=document.getElementById("list"),all=G.flatMap(g=>g[1]);let au=new Audio(),tok=0,btn=null;
 function stop(){tok++;au.pause();if(btn)btn.classList.remove("on");btn=null}
 async function play(b,fs){const same=btn===b;stop();if(same)return;const t=tok;btn=b;b.classList.add("on");
  for(const f of fs){if(t!==tok)return;au.src=f+".mp3";try{await au.play()}catch(e){if(t===tok){stop();b.textContent="Could not play"}return}
-  const step=f.startsWith("m2_step");await new Promise(r=>{let d=0;const e=()=>{if(!d){d=1;r()}};au.onended=e;au.onpause=()=>{if(t!==tok)e()};if(step)setTimeout(e,330)})}
+  const step=/^(m2_step|step_)/.test(f);await new Promise(r=>{let d=0;const e=()=>{if(!d){d=1;r()}};au.onended=e;au.onpause=()=>{if(t!==tok)e()};if(step)setTimeout(e,330)})}
  if(t===tok)stop()}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}draw()}
 function draw(){for(const it of all){const c=document.getElementById("c_"+it[0]);c.classList.toggle("done",!!S[it[0]]);c.querySelectorAll("[data-p]").forEach(b=>{const on=S[it[0]]===b.dataset.p;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}
